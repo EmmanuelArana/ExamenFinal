@@ -1,0 +1,66 @@
+@page "/producto/nuevo"
+@inject NavigationManager navigationManager
+@using MiPrimeraAppMauiBlazor.Services
+@using MiPrimeraAppMAUIBlazor.Class.Producto
+@inject ProductoService productoService
+
+<h3>Registrar Nuevo Producto</h3>
+
+<div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input class="form-control" @bind="nombre" />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Precio</label>
+    <input type="number" step="0.01" class="form-control" @bind="precio" />
+</div>
+
+@if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+
+<button class="btn btn-primary" @onclick="guardar">Guardar</button>
+<button class="btn btn-success" @onclick="regresar">Regresar</button>
+
+@code {
+    private string nombre = "";
+    private decimal precio;
+    private string error = "";
+
+    private async Task guardar()
+    {
+        error = "";
+
+        if (string.IsNullOrWhiteSpace(nombre) || precio <= 0)
+        {
+            error = "Todos los campos son obligatorios";
+            return;
+        }
+
+        var lista = await productoService.ListarProductos();
+
+        //el manejo del id es manual, ya que no se está utilizando una base de datos
+        int nuevoId = lista.Count + 1;
+
+        productoService.AgregarProducto(new ProductoListCLS
+        {
+            IdProducto = nuevoId,
+            Nombre = nombre,
+            Precio = precio
+        });
+
+        await Application.Current!.MainPage!.DisplayAlert(
+    "Confirmación", "Producto guardado correctamente", "OK");
+
+        nombre = "";
+        precio = 0;
+    }
+
+    private void regresar()
+    {
+        navigationManager.NavigateTo("/producto");
+    }
+}
