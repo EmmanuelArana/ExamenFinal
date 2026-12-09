@@ -1,0 +1,60 @@
+﻿@page "/proyecto/crear"
+@inject NavigationManager navigationManager
+@using AppCore.Services
+@using AppCore.Proyectos
+@inject ProyectosService proyectosService
+
+<h3>Registrar Nuevo Producto</h3>
+
+<div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input class="form-control" @bind="nombre" />
+</div>
+
+@if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+
+<button class="btn btn-primary" @onclick="guardar">Guardar</button>
+<button class="btn btn-success" @onclick="volver">Volver</button>
+
+@code {
+    private string nombre = "";
+    private string error = "";
+
+    private async Task guardar()
+    {
+        error = "";
+
+        if (string.IsNullOrWhiteSpace(nombre))
+        {
+            error = "El nombre del Proyecto es obligatorio";
+            return;
+        }
+
+        var lista = await proyectosService.ObtenerTodos();
+
+        //Esto es para evitar errores en la creacion de proyectos con el mismo Id, ya que no se esta usando una base de datos
+        int nuevoId = lista.Any()
+            ? lista.Max(p => p.Id) + 1
+            : 1;
+
+        proyectosService.AgregarProyecto(new Proyecto
+        {
+            Id = nuevoId,
+            Nombre = nombre
+        });
+
+        await Application.Current!.MainPage!.DisplayAlert(
+    "Confirmación", "Proyecto creado con éxito", "OK");
+
+        nombre = "";
+    }
+
+    private void volver()
+    {
+        navigationManager.NavigateTo("/");
+    }
+}

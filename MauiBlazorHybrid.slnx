@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="MiPrimeraAppMAUIBlazor.Class/MiPrimeraAppMAUIBlazor.Class.csproj" Id="04e79fdd-103b-48bc-a4ca-741bc668e172" />
+  <Project Path="AppCore/AppCore.csproj" Id="8f61e9cc-ff2e-4483-8ec1-0bf1aeec617f" />
   <Project Path="MiPrimeraAppMauiBlazor/MiPrimeraAppMauiBlazor.csproj">
     <Deploy Solution="Debug|*" />
   </Project>

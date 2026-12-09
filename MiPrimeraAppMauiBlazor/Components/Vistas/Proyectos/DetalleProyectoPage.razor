@@ -1,0 +1,58 @@
+﻿@page "/proyecto/detalles/{Id:int}"
+@inject NavigationManager navigationManager
+@using AppCore.Services
+@using AppCore.Proyectos
+@inject ProyectosService proyectosService
+
+<h3>Detalle del Proyecto</h3>
+
+@if (proyecto == null)
+{
+    <p>No se encontró el proyecto con Id @Id.</p>
+}
+else
+{
+    <h3 class="text-wrap fw-bold text-primary">
+        Viendo detalles del proyecto con Id @proyecto.Id
+    </h3>
+    <table class="table table-bordered">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>@proyecto.Id</td>
+            </tr>
+            <tr>
+                <th>Nombre</th>
+                <td>@proyecto.Nombre</td>
+            </tr>
+        </tbody>
+    </table>
+}
+
+<div class="text-center">
+    <button class="btn btn-success" @onclick="volver">
+        Volver
+    </button>
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Proyecto? proyecto;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var lista = await proyectosService.ObtenerTodos();
+        proyecto = lista.FirstOrDefault(p => p.Id == Id);
+    }
+
+    private void volver()
+    {
+        navigationManager.NavigateTo("/");
+    }
+}
+
+@code {
+
+}

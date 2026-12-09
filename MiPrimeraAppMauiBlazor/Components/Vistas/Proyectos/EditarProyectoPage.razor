@@ -1,0 +1,67 @@
+﻿@page "/proyecto/editar/{Id:int}"
+@inject NavigationManager navigationManager
+@using AppCore.Services
+@using AppCore.Proyectos
+@inject ProyectosService proyectosService
+
+<h3>Editar Proyecto</h3>
+
+@if (proyecto == null)
+{
+    <p>No se encontró el proyecto con Id @Id.</p>
+}
+else
+{
+    <div class="mb-3">
+        <label class="form-label">Id</label>
+        <input class="form-control" value="@proyecto.Id" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input class="form-control" @bind="proyecto.Nombre" />
+    </div>
+
+    <button class="btn btn-primary" @onclick="guardar">Guardar</button>
+}
+
+<button class="btn btn-success" @onclick="volver">Regresar</button>
+
+@code {
+    // Parámetro que llega desde la URL: /proyecto/editar/5
+    [Parameter]
+    public int Id { get; set; }
+
+    private Proyecto? proyecto;
+    private string error = "";
+    private string confirmacion = "";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var lista = await proyectosService.ObtenerTodos();
+        var encontrado = lista?.FirstOrDefault(p => p.Id == Id);
+
+        if (encontrado != null)
+        {
+            proyecto = new Proyecto
+            {
+                Id = encontrado.Id,
+                Nombre = encontrado.Nombre
+            };
+        }
+    }
+
+    private void volver()
+    {
+        navigationManager.NavigateTo("/");
+    }
+
+    private async Task guardar()
+    {
+        if (proyecto != null)
+        {
+            await proyectosService.ActualizarProyecto(proyecto);
+            navigationManager.NavigateTo("/");
+        }
+    }
+}

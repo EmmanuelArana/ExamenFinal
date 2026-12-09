@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
-using MiPrimeraAppMauiBlazor.Services;
+using AppCore.Services;
 
 namespace MiPrimeraAppMauiBlazor
 {
@@ -15,7 +15,7 @@ namespace MiPrimeraAppMauiBlazor
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 });
 
-            builder.Services.AddScoped<ProductoService>();
+            builder.Services.AddSingleton<ProyectosService>();
 
             builder.Services.AddMauiBlazorWebView();
 
